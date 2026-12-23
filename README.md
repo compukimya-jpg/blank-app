@@ -1,19 +1,40 @@
-# 🎈 Blank app template
+# Bağ Laboratuvarı / صراع الروابط
 
-A simple Streamlit app template for you to modify!
+A separate tabletop game MVP with a playable Streamlit prototype, a deterministic rules engine, bilingual rulebooks, and seeded simulations.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+## التشغيل
 
-### How to run it on your own machine
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
 
-1. Install the requirements
+## الاختبارات
 
-   ```
-   $ pip install -r requirements.txt
-   ```
+```bash
+python -m unittest discover -s tests -v
+```
 
-2. Run the app
+## المحاكاة
 
-   ```
-   $ streamlit run streamlit_app.py
-   ```
+```bash
+python -m game.simulation --games 100 --seed 42 --level 2
+```
+
+## الوثائق
+
+- [الدليل العربي](docs/game/RULES_AR.md)
+- [Türkçe kurallar](docs/game/RULES_TR.md)
+- [سجل إغلاق الفجوات](docs/game/CLOSURE_AR.md)
+- [كشف المكونات](docs/game/COMPONENTS.md)
+- [المراجع العلمية](docs/game/SCIENCE.md)
+
+## البنية
+
+- `game/data.py`: المصدر المرجعي للموارد والدول والتفاعلات والبطاقات.
+- `game/engine.py`: محرك القواعد والحالات والفوز.
+- `game/simulation.py`: محاكاة ببذور ثابتة.
+- `tests/`: اختبارات الوحدات.
+- `docs/game/`: القواعد ثنائية اللغة وملفات الإغلاق والإنتاج.
+
+النسخة الحالية نموذج أولي للاختبار، وليست مواصفات إنتاج تجاري نهائية.
